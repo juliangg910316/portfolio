@@ -21,10 +21,12 @@ describe('casos de estudio', () => {
     });
 
     for (const slug of destacados) {
-      it(`${lang}/${slug}: tiene las 6 secciones en orden y no usa "Lanetalk"`, () => {
+      // ENZONA no tiene «Retos» ni «Resultado» (decisión de Julian, 2026-12-01).
+      const esperadas = slug === 'enzona' ? secciones[lang].slice(0, 4) : secciones[lang];
+      it(`${lang}/${slug}: tiene sus ${esperadas.length} secciones en orden y no usa "Lanetalk"`, () => {
         const texto = leer(lang, slug);
         const h2 = [...texto.matchAll(/^## (.+)$/gm)].map((m) => m[1]!.trim());
-        expect(h2).toEqual(secciones[lang]);
+        expect(h2).toEqual(esperadas);
         expect(texto).not.toMatch(/lanetalk/i);
       });
     }

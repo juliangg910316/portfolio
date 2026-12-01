@@ -37,11 +37,25 @@ test.describe('HU-04 · Caso de estudio', () => {
   });
 
   for (const { slug, nombre } of casos) {
-    test(`CA2 /proyectos/${slug}/ tiene las 6 secciones`, async ({ page }) => {
+    // ENZONA no tiene «Retos» ni «Resultado» (decisión de Julian, 2026-12-01).
+    const esperadas = slug === 'enzona' ? secciones.es.slice(0, 4) : secciones.es;
+    test(`CA2 /proyectos/${slug}/ tiene sus ${esperadas.length} secciones`, async ({ page }) => {
       const res = await page.goto(`/proyectos/${slug}/`);
       expect(res?.status()).toBe(200);
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(nombre);
-      await expect(h2(page)).toHaveText(secciones.es);
+      await expect(h2(page)).toHaveText(esperadas);
+    });
+  }
+
+  for (const [prefijo, texto] of [
+    ['', 'más de 10 millones de descargas'],
+    ['/pt', 'mais de 10 milhões de downloads'],
+    ['/en', 'over 10 million downloads'],
+  ] as const) {
+    test(`CA2 ${prefijo}/proyectos/enzona/ dice que tiene más de 10 millones de descargas y no tiene pendientes`, async ({ page }) => {
+      await page.goto(`${prefijo}/proyectos/enzona/`);
+      await expect(articulo(page)).toContainText(texto);
+      await expect(articulo(page)).not.toContainText(/PENDIENTE|PENDENTE|PENDING/);
     });
   }
 

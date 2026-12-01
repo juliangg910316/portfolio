@@ -3,7 +3,7 @@
 
 ## Contexto
 
-ENZONA é a **plataforma nacional de pagamentos digitais de Cuba**: um app bancário para Android com pagamentos e transferências, mensagens em tempo real e serviços de localização em mapas. É um sistema crítico de segurança usado em todo o país.
+ENZONA é a **plataforma nacional de pagamentos digitais de Cuba**: um app bancário para Android com pagamentos e transferências, mensagens em tempo real e serviços de localização em mapas. É um sistema crítico de segurança usado em todo o país e tem **mais de 10 milhões de downloads**.
 
 ## Meu papel
 
@@ -25,11 +25,3 @@ Fui **membro fundador** do projeto e seu **desenvolvedor mobile principal por qu
 - **Mensagens em tempo real com MQTT e XMPP.** MQTT, por ser leve, para os avisos de transações: aguenta bem conexões instáveis e redes lentas. XMPP (com Smack) para o chat.
 - **Java nativo.** Quando o desenvolvimento começou, o Kotlin ainda não era a linguagem que o Google propunha para o Android.
 - **OpenStreetMap para os mapas.** Alguns serviços, como os mapas do Google, são bloqueados em Cuba, então era preciso uma alternativa aberta.
-
-## Desafios
-
-[PENDENTE: os principais desafios e como você os resolveu]
-
-## Resultado
-
-O app esteve em produção em escala nacional por anos e é distribuído no Apklis, a loja cubana de apps. [PENDENTE: números de uso, se puderem ser publicados]
