@@ -21,11 +21,11 @@ describe('casos de estudio', () => {
     });
 
     for (const slug of destacados) {
-      // Decisiones de Julian (2026-12-01): ENZONA sin «Retos» ni «Resultado»; SuperPay23 sin «Retos».
+      // Decisiones de Julian: ENZONA sin «Retos» ni «Resultado»; SuperPay23 y Centro de Distribución sin «Retos».
       const esperadas =
         slug === 'enzona'
           ? secciones[lang].slice(0, 4)
-          : slug === 'superpay23'
+          : slug === 'superpay23' || slug === 'centro-de-distribucion'
             ? secciones[lang].filter((_, i) => i !== 4)
             : secciones[lang];
       it(`${lang}/${slug}: tiene sus ${esperadas.length} secciones en orden y no usa "Lanetalk"`, () => {

@@ -37,9 +37,10 @@ test.describe('HU-04 · Caso de estudio', () => {
   });
 
   for (const { slug, nombre } of casos) {
-    // Decisiones de Julian (2026-12-01): ENZONA sin «Retos» ni «Resultado»; SuperPay23 sin «Retos».
+    // Decisiones de Julian: ENZONA sin «Retos» ni «Resultado»; SuperPay23 y Centro de Distribución sin «Retos».
+    const sinRetos = ['superpay23', 'centro-de-distribucion'];
     const esperadas =
-      slug === 'enzona' ? secciones.es.slice(0, 4) : slug === 'superpay23' ? secciones.es.filter((s) => s !== 'Retos') : secciones.es;
+      slug === 'enzona' ? secciones.es.slice(0, 4) : sinRetos.includes(slug) ? secciones.es.filter((s) => s !== 'Retos') : secciones.es;
     test(`CA2 /proyectos/${slug}/ tiene sus ${esperadas.length} secciones`, async ({ page }) => {
       const res = await page.goto(`/proyectos/${slug}/`);
       expect(res?.status()).toBe(200);
@@ -105,6 +106,13 @@ test.describe('HU-04 · Caso de estudio', () => {
       for (const href of hrefs) expect(href).not.toMatch(tiendas);
     });
   }
+
+  test('CA2 /proyectos/centro-de-distribucion/ no tiene huecos pendientes', async ({ page }) => {
+    for (const prefijo of ['', '/pt', '/en']) {
+      await page.goto(`${prefijo}/proyectos/centro-de-distribucion/`);
+      await expect(articulo(page)).not.toContainText(/PENDIENTE|PENDENTE|PENDING/);
+    }
+  });
 
   test('CA5 al final hay enlaces al proyecto anterior y al siguiente, y un botón de contacto', async ({ page }) => {
     const esperado = [

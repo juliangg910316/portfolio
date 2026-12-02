@@ -23,10 +23,6 @@ Desenvolvedor Flutter na Treew, entre 2024 e 2025. Entrei quando o app já exist
 - **Modo offline.** Os dados são guardados no dispositivo (Hive e SQLite) para continuar trabalhando no armazém mesmo sem rede.
 - **Uma lição sobre o estado.** As decisões de arquitetura são anteriores à minha chegada. O app mistura BLoC e GetX porque, ao longo do desenvolvimento, diferentes desenvolvedores foram acrescentando cada um o seu gerenciador de estado. Essa mistura complica a manutenção, e por isso nos meus projetos o gerenciador de estado fica definido nas regras desde o primeiro dia.
 
-## Desafios
-
-[PENDENTE: os principais desafios e como você os resolveu]
-
 ## Resultado
 
 O app foi testado e distribuído para todos os armazéns da empresa.
