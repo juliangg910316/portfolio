@@ -9,7 +9,7 @@ const idiomas = [
   { prefijo: '/en', ver: 'View certificate', cerrar: 'Close', alt: 'Flutter Experience certificate' },
 ] as const;
 
-const IMAGENES = /\/_astro\/(flutter-experience|ias-\d|big-school|devtalles)[^/]*\.webp/;
+const IMAGENES = /\/_astro\/(flutter-experience|ias-\d|big-school|devtalles|domina-kotlin)[^/]*\.webp/;
 
 test.describe('HU-14 · Ver los certificados', () => {
   for (const { prefijo, ver, cerrar, alt } of idiomas) {
@@ -63,12 +63,15 @@ test.describe('HU-14 · Ver los certificados', () => {
     }
   });
 
-  test('CA4 un curso sin certificado disponible no es pulsable', async ({ page }) => {
+  test('CA4 todos los cursos tienen certificado, también Domina Kotlin', async ({ page }) => {
     await page.goto('/');
     const lista = page.getByRole('list', { name: 'Certificados' });
-    await expect(lista.getByRole('listitem').filter({ hasText: 'Domina Kotlin' })).toBeVisible();
-    await expect(lista.getByRole('link', { name: /Domina Kotlin/ })).toHaveCount(0);
-    await expect(lista.getByRole('link')).toHaveCount(4);
+    await expect(lista.getByRole('link')).toHaveCount(5);
+    await lista.getByRole('link', { name: 'Ver certificado: Domina Kotlin' }).click();
+    const ventana = page.getByRole('dialog', { name: 'Domina Kotlin' });
+    const imagen = ventana.getByRole('img', { name: 'Certificado de Domina Kotlin' });
+    await expect(imagen).toBeVisible();
+    await expect.poll(() => imagen.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
   });
 
   test('CA5 las imágenes no se descargan hasta abrir la ventana', async ({ page }) => {

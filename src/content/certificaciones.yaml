@@ -49,4 +49,5 @@ domina-kotlin:
   name: Domina Kotlin
   platform: LinkedIn Learning
   date: '2025-07'
-  # PENDIENTE: certificado de Domina Kotlin (HU-14).
+  files:
+    - file: domina-kotlin.jpg
