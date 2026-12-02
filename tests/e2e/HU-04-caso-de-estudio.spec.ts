@@ -37,13 +37,28 @@ test.describe('HU-04 · Caso de estudio', () => {
   });
 
   for (const { slug, nombre } of casos) {
-    // ENZONA no tiene «Retos» ni «Resultado» (decisión de Julian, 2026-12-01).
-    const esperadas = slug === 'enzona' ? secciones.es.slice(0, 4) : secciones.es;
+    // Decisiones de Julian (2026-12-01): ENZONA sin «Retos» ni «Resultado»; SuperPay23 sin «Retos».
+    const esperadas =
+      slug === 'enzona' ? secciones.es.slice(0, 4) : slug === 'superpay23' ? secciones.es.filter((s) => s !== 'Retos') : secciones.es;
     test(`CA2 /proyectos/${slug}/ tiene sus ${esperadas.length} secciones`, async ({ page }) => {
       const res = await page.goto(`/proyectos/${slug}/`);
       expect(res?.status()).toBe(200);
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(nombre);
       await expect(h2(page)).toHaveText(esperadas);
+    });
+  }
+
+  for (const [prefijo, url] of [
+    ['', 'https://www.supermarket23.com/es/'],
+    ['/pt', 'https://www.supermarket23.com/es/'],
+    ['/en', 'https://www.supermarket23.com/en/'],
+  ] as const) {
+    test(`CA2 ${prefijo}/proyectos/superpay23/ enlaza a Supermarket23 en el resultado y no tiene pendientes`, async ({ page }) => {
+      await page.goto(`${prefijo}/proyectos/superpay23/`);
+      const resultado = articulo(page).locator('h2:last-of-type + p');
+      await expect(resultado.getByRole('link', { name: 'Supermarket23' })).toHaveAttribute('href', url);
+      await expect(articulo(page)).not.toContainText(/PENDIENTE|PENDENTE|PENDING/);
+      await expect(h2(page)).toHaveCount(5);
     });
   }
 

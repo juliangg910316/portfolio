@@ -121,6 +121,15 @@ html {
 .prose-caso li::marker {
   color: var(--color-sky);
 }
+.prose-caso a {
+  color: var(--color-link);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.prose-caso a:hover {
+  text-decoration-thickness: 2px;
+}
 .prose-caso strong {
   color: var(--color-ink);
   font-weight: 600;

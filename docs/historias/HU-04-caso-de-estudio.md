@@ -19,3 +19,4 @@
 - Textos escritos solo con datos del CV, las notas del vault y Google Sites. Lo que falta está marcado con `[PENDIENTE: …]` (sobre todo decisiones, retos y resultados de ENZONA, SuperPay23 y CD): buscar con `grep -rn PENDIENTE src/content/casos/es`.
 - Anterior/siguiente en orden circular entre los 6 destacados.
 - 2026-12-01: ENZONA sin «Retos» ni «Resultado» (decisión de Julian); el contexto dice que tiene más de 10 millones de descargas (dato de Julian).
+- 2026-12-01: SuperPay23 sin «Retos» (decisión de Julian); el resultado enlaza a Supermarket23 (`/es/` en ES y PT, porque la web no tiene portugués; `/en/` en EN).

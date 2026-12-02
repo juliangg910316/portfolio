@@ -26,10 +26,6 @@ SuperPay23 é um **app financeiro interno** da Treew (Canadá) para pessoas e em
 - **Autenticação em dois fatores com app autenticador** (códigos de uso único gerados no celular do usuário).
 - **Clean Architecture** em todo o app, para separar as regras de negócio do Flutter e das APIs bancárias.
 
-## Desafios
-
-[PENDENTE: os principais desafios e como você os resolveu]
-
 ## Resultado
 
-O app ficou funcionando em uso interno: com ele são pagos os salários dos funcionários e as compras no Supermarket23, a loja virtual da empresa.
+O app ficou funcionando em uso interno: com ele são pagos os salários dos funcionários e as compras no [Supermarket23](https://www.supermarket23.com/es/), a loja virtual da empresa.
