@@ -4,7 +4,7 @@ import { expectNoA11yViolations } from './a11y';
 
 // HU-12 · SEO y vista previa al compartir (docs/historias/HU-12-seo.md)
 
-const SITE = 'https://juliangg-portfolio.pages.dev';
+const SITE = 'https://juliangg.dev';
 const langs = Object.keys(languages) as Lang[];
 const enIdioma = (base: string, lang: Lang) => (lang === 'es' ? base : `/${lang}${base}`);
 

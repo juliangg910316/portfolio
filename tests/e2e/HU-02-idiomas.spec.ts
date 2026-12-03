@@ -4,7 +4,7 @@ import { expectNoA11yViolations } from './a11y';
 
 // HU-02 · Cambio de idioma (docs/historias/HU-02-idiomas.md)
 
-const SITE = 'https://juliangg-portfolio.pages.dev';
+const SITE = 'https://juliangg.dev';
 const langs = Object.keys(languages) as Lang[];
 
 /** Páginas que existen, con su idioma y su ruta sin prefijo. */

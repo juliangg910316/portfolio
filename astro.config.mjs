@@ -7,8 +7,7 @@ import printOnly from './integrations/print-only.mjs';
 
 // https://astro.build/config
 export default defineConfig({
-  // TODO: cambiar por el dominio propio cuando se compre.
-  site: 'https://juliangg-portfolio.pages.dev',
+  site: 'https://juliangg.dev',
 
   // Cloudflare Pages sirve carpeta/index.html en /carpeta/: todas las URL llevan barra final.
   trailingSlash: 'always',

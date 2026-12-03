@@ -13,8 +13,8 @@
 - Proyectos: datos en `src/content/proyectos.yaml` (colección `proyectos`, esquema en `src/content.config.ts`); lógica pura en `src/lib/projects.ts`. Listado en `ProjectsPage.astro`, carrusel del inicio en `FeaturedProjects.astro` (único JS: las flechas).
 - Contacto: Pages Function `functions/api/contacto.ts` + Resend. Secretos `RESEND_API_KEY` y `CONTACT_TO` puestos en Cloudflare Pages; Julian lo probó en producción el 2026-12-02 y llegan los mensajes (`npx wrangler pages secret put <NOMBRE> --project-name=juliangg-portfolio` para cambiarlos). Sin ellos el formulario muestra el error con la alternativa de LinkedIn y WhatsApp. En local van en `.dev.vars` (ignorado por git).
 - Repo en GitHub: https://github.com/juliangg910316/portfolio (remoto por HTTPS, como los demás repos; no hay clave SSH en el Mac).
-- Cloudflare Pages: proyecto `juliangg-portfolio` (Direct Upload; publica el CI) → https://juliangg-portfolio.pages.dev
-- Pendiente: comprar el dominio y cambiar `site` en `astro.config.mjs` → después **`npm run og`** (la URL sale en la imagen). `robots.txt`, sitemap, canonical y OG toman `site` solos.
+- Cloudflare Pages: proyecto `juliangg-portfolio` (Direct Upload; publica el CI) → https://juliangg.dev (dominio propio desde el 2026-12-02, comprado en Cloudflare Registrar; también responde en https://juliangg-portfolio.pages.dev)
+- Dominio: `site` en `astro.config.mjs` = `https://juliangg.dev`. Si cambia, **`npm run og`** y **`npm run cv`** (la URL sale en la imagen OG y en el CV) y la constante `SITE` de los tests HU-02 y HU-12.
 
 ## Decisiones
 - 2026-11-26 (HU-15): logos en las tarjetas, a la izquierda del nombre; sin logo, icono genérico de móvil (`logo:` en `proyectos.yaml`, archivos en `src/assets/logos/`). Bowling App y SCA sin logo a propósito (confidencialidad). Pendiente: logo completo de MiCerveza-Desafío; MeuBolso y CCONet sin logo.
