@@ -16,4 +16,4 @@
 ## Notas
 - Diseño: `docs/diseno.md`, secciones 1–3. Las secciones de formación, habilidades y proyectos del inicio llegan con HU-03, HU-05 y siguientes.
 - Decisiones (2026-11-21): el menú y «Contrátame» apuntan ya a las rutas finales (`/proyectos`, `/experiencia`, `/blog`, `/contacto`), que darán 404 hasta sus historias. El menú incluye el selector ES/PT/EN (enlaces simples); el botón de tema llega con HU-11. El móvil del inicio es esquemático, sin cifras.
-- Pendiente: foto profesional (`About.astro`), número de WhatsApp (`social.whatsapp` en `src/i18n/links.ts`) y PDF del CV en `public/cv/julian-gutierrez-{es,pt,en}.pdf`.
+- Foto profesional, número de WhatsApp (`social.whatsapp` en `src/i18n/links.ts`, 2026-12-02) y PDF del CV en `public/cv/julian-gutierrez-{es,pt,en}.pdf`: hechos.

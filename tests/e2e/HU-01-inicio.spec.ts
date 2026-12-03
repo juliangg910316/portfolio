@@ -86,7 +86,7 @@ async function ca3Redes(page: Page) {
   const redes = [
     { nombre: 'LinkedIn', href: 'https://www.linkedin.com/in/juliangutierrez9103' },
     { nombre: 'GitHub', href: 'https://github.com/juliangg910316' },
-    { nombre: 'WhatsApp', href: /^https:\/\/wa\.me\// },
+    { nombre: 'WhatsApp', href: /^https:\/\/wa\.me\/5541987671977$/ },
   ];
   for (const { nombre, href } of redes) {
     const enlace = page.getByRole('link', { name: nombre, exact: true });

@@ -2,11 +2,11 @@ import type { Lang, UiKey } from './ui';
 import { localizePath } from './utils';
 import type { Reason } from '../lib/contact';
 
-/** Enlaces externos. WhatsApp: [PENDIENTE: número de WhatsApp] → sustituir `PENDIENTE` por el número con prefijo de país. */
+/** Enlaces externos. WhatsApp: número con prefijo de país, sin «+» ni espacios (formato de wa.me). */
 export const social = {
   linkedin: 'https://www.linkedin.com/in/juliangutierrez9103',
   github: 'https://github.com/juliangg910316',
-  whatsapp: 'https://wa.me/PENDIENTE',
+  whatsapp: 'https://wa.me/5541987671977',
 } as const;
 
 export interface NavItem {

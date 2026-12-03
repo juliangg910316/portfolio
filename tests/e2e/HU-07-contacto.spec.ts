@@ -128,6 +128,14 @@ test.describe('HU-07 · Formulario de contacto', () => {
     await expect(page.getByRole('main').locator('form').getByLabel('Nombre', { exact: true })).toHaveValue('');
   });
 
+  test('CA4 entre los otros canales está WhatsApp con el número de Julian', async ({ page }) => {
+    await page.goto('/contacto/');
+    await expect(page.getByRole('main').getByRole('link', { name: 'WhatsApp' }).last()).toHaveAttribute(
+      'href',
+      'https://wa.me/5541987671977',
+    );
+  });
+
   for (const fallo of ['error del servicio', 'sin conexión'] as const) {
     test(`CA4 si el envío falla (${fallo}) veo un error y la alternativa de LinkedIn`, async ({ page }) => {
       if (fallo === 'sin conexión') await page.route('**/api/contacto', (route) => route.abort());
@@ -142,6 +150,7 @@ test.describe('HU-07 · Formulario de contacto', () => {
         'href',
         'https://www.linkedin.com/in/juliangutierrez9103',
       );
+      await expect(alerta.getByRole('link', { name: 'WhatsApp' })).toHaveAttribute('href', 'https://wa.me/5541987671977');
       // Lo escrito no se pierde.
       await expect(page.getByRole('main').locator('form').getByLabel('Mensaje', { exact: true })).not.toHaveValue('');
     });
