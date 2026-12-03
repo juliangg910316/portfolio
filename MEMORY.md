@@ -15,6 +15,7 @@
 - Repo en GitHub: https://github.com/juliangg910316/portfolio (remoto por HTTPS, como los demás repos; no hay clave SSH en el Mac).
 - Cloudflare Pages: proyecto `juliangg-portfolio` (Direct Upload; publica el CI) → https://juliangg.dev (dominio propio desde el 2026-12-02, comprado en Cloudflare Registrar; también responde en https://juliangg-portfolio.pages.dev)
 - Dominio: `site` en `astro.config.mjs` = `https://juliangg.dev`. Si cambia, **`npm run og`** y **`npm run cv`** (la URL sale en la imagen OG y en el CV) y la constante `SITE` de los tests HU-02 y HU-12.
+- Redirecciones: `functions/_middleware.ts` manda `www.juliangg.dev` y `juliangg-portfolio.pages.dev` a `https://juliangg.dev` (301, misma ruta). Las vistas previas `<hash>.juliangg-portfolio.pages.dev` no se redirigen. Lógica y tests: `src/lib/redirect.ts`, `tests/unit/redirect.test.ts`.
 
 ## Decisiones
 - 2026-11-26 (HU-15): logos en las tarjetas, a la izquierda del nombre; sin logo, icono genérico de móvil (`logo:` en `proyectos.yaml`, archivos en `src/assets/logos/`). Bowling App y SCA sin logo a propósito (confidencialidad). Pendiente: logo completo de MiCerveza-Desafío; MeuBolso y CCONet sin logo.
