@@ -17,4 +17,4 @@
 - Decisiones (2026-11-21): filtros **Empleo / Cliente / Personal** en lugar de Mobile / Full-stack (todos son móviles); "Full-stack" pasa a ser una etiqueta (SCA). Filtros **solo con CSS** (radios + `:has()`), sin JavaScript. MeuBolso y Studio Shaddai con la etiqueta "En desarrollo". "App interna": SuperPay23, CD, DenunciApp y MiCerveza-Desafío.
 - Las tarjetas de los destacados enlazan a `/proyectos/<slug>/`, que da 404 hasta HU-04.
 - Datos sacados del CV, las notas del vault y el portafolio de Google Sites. Sin capturas todavía: miniatura esquemática.
-- Nunca usar el nombre "Lanetalk".
+- Nunca usar el nombre comercial real de la Bowling App.

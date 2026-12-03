@@ -6,7 +6,7 @@ import { categories } from './lib/projects';
 const texto = z.object({ es: z.string().min(1), pt: z.string().min(1), en: z.string().min(1) });
 
 // Datos de las tarjetas de proyecto (HU-03). El id de cada entrada es el slug del caso de estudio.
-// Contenido real: CV, notas del vault y el portafolio de Google Sites. Nunca usar "Lanetalk".
+// Contenido real: CV, notas del vault y el portafolio de Google Sites. Nunca el nombre comercial real de la Bowling App.
 const proyectos = defineCollection({
   loader: file('src/content/proyectos.yaml'),
   schema: z.object({

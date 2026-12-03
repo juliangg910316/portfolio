@@ -64,7 +64,7 @@ docs/
 - **Textos**: nunca escritos a mano en los componentes; van en `src/i18n/ui.ts` (o en colecciones de contenido por idioma). Las tres traducciones a la vez.
 - **Colores y fuentes**: solo con los tokens de `global.css` (`bg-surface`, `text-ink-muted`, `font-display`…). Nada de hex sueltos.
 - **Contenido real**: no inventar cifras, fechas ni proyectos. Si falta un dato, dejar `[PENDIENTE: …]` y avisar.
-- **Confidencialidad**: no usar el nombre comercial "Lanetalk" (la app es **"Bowling App"**). SuperPay23, CD, DenunciApp y MiCerveza-Desafío son apps internas: **sin enlaces** a tiendas y con la etiqueta "App interna".
+- **Confidencialidad**: el nombre comercial real de la **"Bowling App"** es confidencial: nunca escribirlo (lo vigila `tests/confidencial.ts`). El repositorio es público: nada de datos personales ni de clientes en el código ni en los docs. SuperPay23, CD, DenunciApp y MiCerveza-Desafío son apps internas: **sin enlaces** a tiendas y con la etiqueta "App interna".
 - **Rendimiento**: JavaScript solo cuando sea imprescindible (islas de Astro). Imágenes con `astro:assets`.
 - **Accesibilidad**: elementos nativos (`<a>`, `<button>`), `aria-label` en botones de icono, contraste AA.
 - Commits en español con Conventional Commits (`feat`, `fix`, `test`, `docs`, `chore`).

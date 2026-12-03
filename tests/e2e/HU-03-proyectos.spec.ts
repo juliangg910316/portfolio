@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { expectNoA11yViolations } from './a11y';
+import { MARCA_CONFIDENCIAL } from '../confidencial';
 
 // HU-03 · Listado de proyectos (docs/historias/HU-03-proyectos.md)
 
@@ -136,9 +137,9 @@ test.describe('HU-03 · Proyectos', () => {
   }
 
   for (const path of ['/', '/proyectos/', '/pt/proyectos/', '/en/']) {
-    test(`DoD ${path} sin "Lanetalk" y sin errores de accesibilidad`, async ({ page }) => {
+    test(`DoD ${path} sin la marca confidencial y sin errores de accesibilidad`, async ({ page }) => {
       await page.goto(path);
-      expect(await page.content()).not.toMatch(/lanetalk/i);
+      expect(await page.content()).not.toMatch(MARCA_CONFIDENCIAL);
       await expectNoA11yViolations(page);
     });
   }

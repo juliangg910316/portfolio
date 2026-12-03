@@ -16,7 +16,7 @@
 - Logos en `src/assets/logos/`, enlazados con `logo:` en `proyectos.yaml`.
 - Fuentes: Google Sites (ENZONA, SuperPay23, Centro de Distribución, DenunciApp), icono claro de iOS de SpinStreak (Rueda Viva) y monograma SVG de `shaddai-web` (Studio Shaddai).
 - **Sin logo** a propósito:
-  - Bowling App: su logo identifica la marca confidencial.
+  - Bowling App: por confidencialidad.
   - SCA: el icono es el escudo del cliente, que la web no nombra.
 - **Sin logo de momento**: MiCerveza-Desafío (en Google Sites está recortado; falta el original), MeuBolso (aún tiene el icono de Flutter) y Apps de CCONet.
 - El logo de DenunciApp solo existe a 72 px: se ve algo menos nítido.

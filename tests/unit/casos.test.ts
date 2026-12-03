@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { MARCA_CONFIDENCIAL } from '../confidencial';
 
 // Contenido de los casos de estudio (HU-04): src/content/casos/<idioma>/<slug>.md
 const base = new URL('../../src/content/casos/', import.meta.url);
@@ -28,11 +29,11 @@ describe('casos de estudio', () => {
           : slug === 'superpay23' || slug === 'centro-de-distribucion'
             ? secciones[lang].filter((_, i) => i !== 4)
             : secciones[lang];
-      it(`${lang}/${slug}: tiene sus ${esperadas.length} secciones en orden y no usa "Lanetalk"`, () => {
+      it(`${lang}/${slug}: tiene sus ${esperadas.length} secciones en orden y no usa la marca confidencial`, () => {
         const texto = leer(lang, slug);
         const h2 = [...texto.matchAll(/^## (.+)$/gm)].map((m) => m[1]!.trim());
         expect(h2).toEqual(esperadas);
-        expect(texto).not.toMatch(/lanetalk/i);
+        expect(texto).not.toMatch(MARCA_CONFIDENCIAL);
       });
     }
   }

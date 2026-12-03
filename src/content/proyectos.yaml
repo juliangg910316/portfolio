@@ -1,7 +1,7 @@
 # Proyectos del portafolio (HU-03). La clave es el slug del caso de estudio: /proyectos/<slug>/.
 # `logo` (HU-15): archivo en src/assets/logos/. Bowling App y SCA van sin logo a propósito (confidencialidad).
 # Fuentes: CV, notas del vault (Rueda Viva, SCA, DShaddai, MeuBolso) y el portafolio de Google Sites.
-# Reglas: nunca "Lanetalk" (es "Bowling App"); las apps internas no llevan enlaces a tiendas.
+# Reglas: nunca el nombre comercial real de la "Bowling App"; las apps internas no llevan enlaces a tiendas.
 
 # ── Destacados ──────────────────────────────────────────────
 enzona:

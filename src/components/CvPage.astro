@@ -9,7 +9,9 @@ import type { UiKey } from '../i18n/ui';
 
 // CV imprimible (HU-05). `npm run cv` lo convierte en public/cv/julian-gutierrez-<lang>.pdf.
 // No se publica (integrations/print-only.mjs): el email solo queda en los PDF (HU-07 CA5).
-const EMAIL = 'juliangg910316@gmail.com';
+// El repositorio es público: el email va en `.env` (CV_EMAIL, ver `.env.example`), nunca en el código.
+const EMAIL: string = import.meta.env.CV_EMAIL ?? '';
+if (process.env.CV_PRINT === '1' && !EMAIL) throw new Error('Falta CV_EMAIL en .env: hace falta para generar el CV (npm run cv).');
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);

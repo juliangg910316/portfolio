@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { expectNoA11yViolations } from './a11y';
+import { MARCA_CONFIDENCIAL } from '../confidencial';
 
 // HU-04 · Caso de estudio (docs/historias/HU-04-caso-de-estudio.md)
 
@@ -147,7 +148,7 @@ test.describe('HU-04 · Caso de estudio', () => {
       await page.goto(path);
       await expectNoA11yViolations(page);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
-      expect(await page.content()).not.toMatch(/lanetalk/i);
+      expect(await page.content()).not.toMatch(MARCA_CONFIDENCIAL);
     });
   }
 });
