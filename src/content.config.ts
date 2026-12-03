@@ -85,6 +85,7 @@ const certificaciones = defineCollection({
     files: z
       .array(z.object({ file: z.string().regex(/^[a-z0-9-]+\.jpg$/), title: z.string().min(1).optional() }))
       .optional(),
+    verifyUrl: z.string().url().startsWith('https://').optional(),
   }),
 });
 

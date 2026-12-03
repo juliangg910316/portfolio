@@ -9,7 +9,7 @@ const idiomas = [
   { prefijo: '/en', ver: 'View certificate', cerrar: 'Close', alt: 'Flutter Experience certificate' },
 ] as const;
 
-const IMAGENES = /\/_astro\/(flutter-experience|ias-\d|big-school|devtalles|domina-kotlin)[^/]*\.webp/;
+const IMAGENES = /\/_astro\/(flutter-experience|ias-\d|big-school|devtalles|domina-kotlin|efset-ingles)[^/]*\.webp/;
 
 test.describe('HU-14 · Ver los certificados', () => {
   for (const { prefijo, ver, cerrar, alt } of idiomas) {
@@ -66,13 +66,29 @@ test.describe('HU-14 · Ver los certificados', () => {
   test('CA4 todos los cursos tienen certificado, también Domina Kotlin', async ({ page }) => {
     await page.goto('/');
     const lista = page.getByRole('list', { name: 'Certificados' });
-    await expect(lista.getByRole('link')).toHaveCount(5);
+    await expect(lista.getByRole('link')).toHaveCount(6);
     await lista.getByRole('link', { name: 'Ver certificado: Domina Kotlin' }).click();
     const ventana = page.getByRole('dialog', { name: 'Domina Kotlin' });
     const imagen = ventana.getByRole('img', { name: 'Certificado de Domina Kotlin' });
     await expect(imagen).toBeVisible();
     await expect.poll(() => imagen.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
   });
+
+  for (const { prefijo, ver, verificar, nombre } of [
+    { prefijo: '', ver: 'Ver certificado', verificar: 'Verificar certificado', nombre: 'Certificado de inglés EF SET · B1 (50/100)' },
+    { prefijo: '/pt', ver: 'Ver certificado', verificar: 'Verificar certificado', nombre: 'Certificado de inglês EF SET · B1 (50/100)' },
+    { prefijo: '/en', ver: 'View certificate', verificar: 'Verify certificate', nombre: 'EF SET English certificate · B1 (50/100)' },
+  ] as const) {
+    test(`CA7 ${prefijo || '/'}: el certificado de inglés EF SET se abre y enlaza a su verificación`, async ({ page }) => {
+      await page.goto(`${prefijo}/`);
+      await page.getByRole('link', { name: `${ver}: ${nombre}` }).click();
+      const ventana = page.getByRole('dialog', { name: nombre });
+      const imagen = ventana.getByRole('img');
+      await expect(imagen).toBeVisible();
+      await expect.poll(() => imagen.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
+      await expect(ventana.getByRole('link', { name: verificar })).toHaveAttribute('href', 'https://cert.efset.org/pt/wp5Wq9');
+    });
+  }
 
   test('CA5 las imágenes no se descargan hasta abrir la ventana', async ({ page }) => {
     const pedidas: string[] = [];

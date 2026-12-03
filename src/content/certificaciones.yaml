@@ -1,9 +1,23 @@
 # Certificados de cursos (HU-05). Fuente: nota «Certificados de cursos» del vault y el CV.
 # Los nombres de los cursos van en su idioma original; `date` en AAAA-MM.
 # `files` (HU-14): imágenes en src/assets/certificados/ con su título si hay varias. Sin `files`, no es pulsable.
+# `verifyUrl` (opcional): página oficial donde se puede comprobar el certificado.
+
+efset-ingles:
+  order: 1
+  name:
+    es: Certificado de inglés EF SET · B1 (50/100)
+    pt: Certificado de inglês EF SET · B1 (50/100)
+    en: EF SET English certificate · B1 (50/100)
+  platform: EF SET
+  date: '2026-12'
+  # Lectura B2 (55) · Comprensión oral B1 (45). Emitido el 03-12-2026.
+  verifyUrl: https://cert.efset.org/pt/wp5Wq9
+  files:
+    - file: efset-ingles.jpg
 
 flutter-experience:
-  order: 1
+  order: 2
   name: Flutter Experience
   platform: Academia do Flutter
   date: '2026-10'
@@ -11,7 +25,7 @@ flutter-experience:
     - file: flutter-experience.jpg
 
 academia-das-ias:
-  order: 2
+  order: 3
   name:
     es: IA aplicada al desarrollo de software (4 cursos · 23 h)
     pt: IA aplicada ao desenvolvimento de software (4 cursos · 23 h)
@@ -29,7 +43,7 @@ academia-das-ias:
       title: Model Context Protocol na prática
 
 big-school-agentes:
-  order: 3
+  order: 4
   name: Desarrollo con IA · Programa con Agentes
   platform: BIG school
   date: '2026-06'
@@ -37,7 +51,7 @@ big-school-agentes:
     - file: big-school-agentes.jpg
 
 devtalles-prompts:
-  order: 4
+  order: 5
   name: Ingeniería de Prompts
   platform: DevTalles
   date: '2026-05'
@@ -45,7 +59,7 @@ devtalles-prompts:
     - file: devtalles-prompts.jpg
 
 domina-kotlin:
-  order: 5
+  order: 6
   name: Domina Kotlin
   platform: LinkedIn Learning
   date: '2025-07'

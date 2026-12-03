@@ -144,6 +144,11 @@ const card = 'flex items-center gap-4 rounded-2xl border border-border bg-surfac
                 <p class="mt-0.5 text-sm text-ink-muted">
                   {c.data.platform} · <time datetime={c.data.date}>{formatMonth(c.data.date, lang)}</time>
                 </p>
+                {c.data.verifyUrl && (
+                  <a href={c.data.verifyUrl} rel="noopener" target="_blank" class="mt-1.5 inline-block text-sm font-semibold text-link underline">
+                    {t('edu.verify')}
+                  </a>
+                )}
               </div>
               <form method="dialog">
                 <button
