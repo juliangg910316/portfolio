@@ -90,3 +90,5 @@ SDD doesn't replace technical judgment: someone has to decide that the list is p
 ## In short
 
 Writing code is cheap now. Defining the problem well isn't. Before asking an agent for a feature, write half a page that says what the user sees, what the state's contract is and where everything goes. It's the best time investment I make today on an AI-assisted project.
+
+**Part two:** [Spec-Driven Development (II): my 9 commands for working with AI agents](/en/blog/sdd-commands/), covering what each command does and how I use them in a real project.

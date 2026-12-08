@@ -90,3 +90,5 @@ SDD no sustituye al criterio técnico: alguien tiene que decidir que la lista va
 ## En resumen
 
 Escribir código ya es barato. Definir bien el problema, no. Antes de pedirle una feature a un agente, escribe media página que diga qué ve el usuario, qué contrato tiene el estado y dónde va cada cosa. Es la mejor inversión de tiempo que hago hoy en un proyecto con IA.
+
+**Segunda parte:** [Spec-Driven Development (II): mis 9 comandos para trabajar con agentes de IA](/blog/comandos-sdd/), con qué hace cada comando y cómo los uso en un proyecto real.
